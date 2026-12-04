@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>في التفسير النفسي للجريمة وحدود الاستدلال العلمي</title>
+
+  <!-- Google Fonts: Cairo (UI/Body) & Amiri (Quotes/Rules) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==================== DESIGN TOKENS (LIGHT & DARK) ==================== */
+    :root {
+      --bg-page: #F2F6F8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F6F9FA;
+      --bg-parchment: #FBF7EE;
+      --border-main: #D7E2E7;
+      --border-parchment: #E3D3AE;
+      --teal-deep: #0E3A47;
+      --teal-mid: #134E5E;
+      --teal-soft: #E8F2F5;
+      --gold: #C8A24A;
+      --gold-dark: #8B691E;
+      --gold-soft: #FBF3DF;
+      --text-main: #152B33;
+      --text-muted: #4D646E;
+      --success-bg: #E7F6EF;
+      --success-border: #8CD3B3;
+      --success-text: #0D5C3E;
+      --danger-bg: #FDF0F0;
+      --danger-border: #E8A6A6;
+      --danger-text: #9E2626;
+      --warn-bg: #FEF7E6;
+      --warn-border: #E5C16B;
+      --warn-text: #7D560A;
+      --shadow-card: 0 6px 24px rgba(14, 58, 71, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #09171C;
+      --bg-card: #10242B;
+      --bg-soft: #152E37;
+      --bg-parchment: #1D241C;
+      --border-main: #23434E;
+      --border-parchment: #4C4227;
+      --teal-deep: #0A252E;
+      --teal-mid: #2DA3BE;
+      --teal-soft: #143640;
+      --gold: #DFBA64;
+      --gold-dark: #F0D287;
+      --gold-soft: #2A2516;
+      --text-main: #EAF2F4;
+      --text-muted: #A2BCC4;
+      --success-bg: #0D2D22;
+      --success-border: #226B50;
+      --success-text: #75E0B5;
+      --danger-bg: #311518;
+      --danger-border: #7A2E35;
+      --danger-text: #F79A9A;
+      --warn-bg: #2B2311;
+      --warn-border: #755B21;
+      --warn-text: #F2CE77;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.85;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', 'Cairo', Georgia, serif;
+    }
+
+    /* Editorial Card Surfaces */
+    .ed-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .ed-soft {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-main);
+    }
+
+    .ed-parchment {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-parchment);
+    }
+
+    .text-theme-main { color: var(--text-main); }
+    .text-theme-muted { color: var(--text-muted); }
+    .text-theme-teal { color: var(--teal-mid); }
+    .text-theme-gold { color: var(--gold-dark); }
+
+    /* Sticky Tab Bar & Scrollbar Hiding */
+    .tabs-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-main);
+      transition: all 0.2s ease;
+    }
+    .tab-pill:hover {
+      border-color: var(--gold);
+    }
+    .tab-pill.active {
+      background-color: #0E3A47;
+      color: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(14, 58, 71, 0.22);
+    }
+    [data-theme="dark"] .tab-pill.active {
+      background-color: #165B6E;
+      color: #FFFFFF;
+    }
+
+    /* Panel Transition */
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.3s ease forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Chips / Buttons */
+    .choice-chip {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-main);
+      transition: all 0.2s ease;
+    }
+    .choice-chip:hover {
+      border-color: var(--gold);
+    }
+    .choice-chip.active {
+      background-color: var(--teal-soft);
+      border-color: var(--teal-mid);
+      color: var(--teal-mid);
+      box-shadow: 0 2px 10px rgba(19, 78, 94, 0.14);
+    }
+
+    /* Toggle Switch Pill */
+    .switch-track {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background-color: var(--border-main);
+      position: relative;
+      transition: background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s ease;
+    }
+    .switch-btn[aria-pressed="true"] .switch-track {
+      background-color: #134E5E;
+    }
+    .switch-btn[aria-pressed="true"] .switch-track::after {
+      transform: translateX(-22px);
+    }
+    .switch-btn.warn-on[aria-pressed="true"] .switch-track {
+      background-color: #B64238;
+    }
+    .switch-btn.safe-on[aria-pressed="true"] .switch-track {
+      background-color: #0F7656;
+    }
+
+    /* Quiz Options */
+    .quiz-opt {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-main);
+      transition: all 0.2s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--gold);
+      background-color: var(--bg-soft);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Bridge SVG Animations */
+    .bridge-part {
+      transition: opacity 0.35s ease, transform 0.45s ease;
+      transform-origin: center;
+    }
+    .bridge-collapsed {
+      transform: translateY(14px) rotate(-2.5deg);
+    }
+
+    /* Expandable Accordion */
+    .acc-body {
+      display: none;
+    }
+    .acc-item.open .acc-body {
+      display: block;
+      animation: panelFade 0.25s ease;
+    }
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HERO HEADER & STICKY NAVIGATION ==================== -->
+  <header class="relative bg-[#0E3A47] text-white overflow-hidden border-b-2 border-[#C8A24A]">
+    <!-- Subtle Geometric Pattern -->
+    <div class="absolute inset-0 opacity-[0.1] pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M24 0 L48 24 L24 48 L0 24 Z" fill="none" stroke="#DFBA64" stroke-width="0.9"></path>
+            <circle cx="24" cy="24" r="2" fill="#DFBA64"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid)"></rect>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-[#C8A24A]/60 text-[#F3D891] text-xs font-bold px-3 py-1 rounded-full">
+            <span>دراسة نقدية في المناهج السريرية والمعرفية</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-[1.85rem] font-black leading-snug text-white">
+            في التفسير النفسي للجريمة وحدود الاستدلال العلمي
+          </h1>
+          <p class="text-xs sm:text-sm text-[#D1E5EA] font-semibold leading-relaxed">
+            دليل تفاعلي منظّم لفهم الفواصل بين الوصف السريري والتفسير السببي، والمزالق المنطقية والإحصائية، وضوابط الفحص الجنائي الشرعي وأخلاقيات التداول الرقمي.
+          </p>
+        </div>
+
+        <!-- Theme Toggle & Reading Progress Pill -->
+        <div class="flex flex-row sm:flex-col items-center sm:items-end gap-2.5 shrink-0">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            onclick="toggleTheme()"
+            class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition cursor-pointer min-h-[40px]"
+            aria-label="تبديل الوضع الليلي والنهاري"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">الوضع الليلي</span>
+          </button>
+
+          <div class="bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-bold text-[#DCECEF]">
+            <span>التقدم: </span>
+            <span id="progress-text" class="text-[#F3D891]">١ / ٦ أقسام</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading Progress Bar -->
+      <div class="mt-4">
+        <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-[#C8A24A] rounded-full transition-all duration-300" style="width: 16.66%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Horizontal Tab Navigation -->
+  <nav class="sticky top-0 z-40 border-b shadow-sm backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--border-main);" aria-label="أقسام الدراسة التفاعلية">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-0.5">
+        <button type="button" id="tab-btn-1" onclick="switchTab(1)" class="tab-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ١. الإطار والمراتب السريرية
+        </button>
+        <button type="button" id="tab-btn-2" onclick="switchTab(2)" class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ٢. السببية والدوافع
+        </button>
+        <button type="button" id="tab-btn-3" onclick="switchTab(3)" class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ٣. المزالق الإحصائية والـ 4Ps
+        </button>
+        <button type="button" id="tab-btn-4" onclick="switchTab(4)" class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ٤. أمراض الاستدلال والفحص
+        </button>
+        <button type="button" id="tab-btn-5" onclick="switchTab(5)" class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ٥. آثار التداول والأخلاق
+        </button>
+        <button type="button" id="tab-btn-6" onclick="switchTab(6)" class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer min-h-[42px]">
+          ٦. اختبر فهمك (٨ أسئلة)
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ====================================================================== -->
+    <!-- TAB 1: الإطار الإبستمولوجي والمراتب السريرية (Sections 1 & 2.1)        -->
+    <!-- ====================================================================== -->
+    <section id="panel-1" class="tab-panel active space-y-6">
+
+      <!-- 1.1 Opening Epistemological Contrast Card -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">١. الإطار الإبستمولوجي: أين تكمن الأزمة الحقيقية؟</h2>
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--gold-soft); color: var(--gold-dark);">أزمة التسرع التفسيري</span>
+        </div>
+
+        <p class="text-sm sm:text-[0.95rem] text-theme-muted leading-[1.9]">
+          تثير الجرائم العنيفة والمفجعة التي تصدم الوعي الجمعي وتنتشر عبر المنصات الرقمية سيلًا عارمًا من التحليلات المتضاربة؛ غير أن المشكلة المنهجية لا تكمن في مجرد تعدد القراءات، بل في تجاوز حدود البرهان.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 border" style="background-color: var(--success-bg); border-color: var(--success-border);">
+            <div class="font-extrabold text-sm mb-1.5" style="color: var(--success-text);">✔ الاختلاف الطبيعي في التفسير</div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-main);">
+              تباين الرؤى حيال الظواهر الإنسانية والسلوكية المركبة أمر طبيعي ومألوف في تاريخ العلوم الإنسانية؛ لأنه يتعامل مع فرضيات قابلة للفحص والتعديل.
+            </p>
+          </div>
+          <div class="rounded-2xl p-4 border" style="background-color: var(--danger-bg); border-color: var(--danger-border);">
+            <div class="font-extrabold text-sm mb-1.5" style="color: var(--danger-text);">✖ أزمة الجزم والقطع قبل استيفاء الدليل</div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-main);">
+              ممارسة القطع — حتى من بعض المتخصصين في علم النفس والإعلام والقانون — في مقام لا يحتمل إلا الظن وبناء الفرضيات، وتحويل الحدث الجنائي إلى <strong>مناسبة استثمارية</strong> يستدعي فيها كل طرف أيديولوجيته لإثبات مذهبه على حساب الواقعة ذاتها.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Dual-Lens Toggle -->
+        <div class="ed-parchment rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-theme-main">زاويتا المقاربة التأصيلية (اضغط للتبديل بين العدستين):</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="lens-btn-1" onclick="selectLens(1)" class="choice-chip active rounded-xl px-4 py-3 text-right font-bold text-xs sm:text-sm cursor-pointer">
+              🧠 زاوية علم النفس المرضي (Psychopathology) والعلوم العصبية
+            </button>
+            <button type="button" id="lens-btn-2" onclick="selectLens(2)" class="choice-chip rounded-xl px-4 py-3 text-right font-bold text-xs sm:text-sm cursor-pointer">
+              📐 زاوية نظرية المعرفة (Epistemology) والاستدلال السببي
+            </button>
+          </div>
+          <div id="lens-content" class="ed-card rounded-xl p-4 text-sm leading-[1.9]"></div>
+          <p class="text-xs text-theme-muted font-semibold">
+            قاعدة تأسيسية: لا يكفي حفظ أسماء الاضطرابات النفسية وأعراضها المدونة في المعاجم لفك شفرات سلوك إجرامي معقد، ما لم يستوعب المتكلم الحدود الفاصلة بين الوصف والتفسير وشروط البرهان السببي المنضبط.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1.2 Interactive 4-Step Clinical Ladder -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٢. المراتب السريرية الأربع في علم النفس الجنائي</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            وصف الظاهرة لا يساوي تفسيرها، وثبوت إحدى هذه المراتب لا يستلزم ثبوت ما بعدها تلقائيًّا. اضغط على كل مرتبة لاستكشاف تعريفها وحدودها الاستدلالية:
+          </p>
+        </div>
+
+        <!-- Stepper Buttons -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5" id="ladder-buttons"></div>
+
+        <!-- Active Ladder Detail Box -->
+        <div id="ladder-detail" class="ed-soft rounded-2xl p-4 sm:p-5 space-y-3"></div>
+
+        <div class="ed-parchment rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed">
+          <strong class="text-theme-gold">تنبيه حول المعطيات الإعلامية:</strong>
+          التسجيلات المصورة والحديث عن صدمات طفولية أو صراعات فكرية أو جنسية تقدم <strong>مواد أولية لبناء فرضيات سريرية</strong> تحتاج إلى تحقق مستقل، وليست نتائج تشخيصية ناجزة.
+        </div>
+      </div>
+
+      <!-- 1.3 Interactive Analogy Widget: House Fire Lab -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-theme-teal">🔥 مختبر مثال «حريق المنزل» التفاعلي</h2>
+            <p class="text-xs sm:text-sm text-theme-muted mt-0.5">
+              فعّل القرائن المتوفرة في المنزل المحترق لترى الفرق العملي بين «ثبوت وجود العامل» و«إثبات أثره السببي المباشر»:
+            </p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--teal-soft); color: var(--teal-mid);">محاكاة منطقية</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="fire-toggles"></div>
+
+        <div id="fire-result" class="rounded-2xl p-4 sm:p-5 border transition-all duration-200"></div>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="switchTab(2)" class="inline-flex items-center gap-2 bg-[#0E3A47] hover:bg-[#134E5E] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+          <span>التالي: السببية والدوافع</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 2: السببية والدوافع (Sections 2.2, 3.1, 3.2)                       -->
+    <!-- ====================================================================== -->
+    <section id="panel-2" class="tab-panel space-y-6">
+
+      <!-- 2.1 Causality Types & Critique of the Drugs Fallacy -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">١. مناهج السببية ونقد دعوى بطلان تفسير الجريمة بالمخدرات</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+            يدّعي البعض أن إرجاع الجريمة للمخدرات «خطأ علمي» لأن ملايين يتعاطون ولا يقتلون؛ وهو خلل منطقي صوري يصادم التمييز بين أنماط العوامل السببية الأربعة. اضغط على كل نمط لفهم دوره:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="cause-buttons"></div>
+        <div id="cause-detail" class="ed-soft rounded-2xl p-4 text-sm leading-[1.85]"></div>
+
+        <!-- Clickable Logic Counterexamples -->
+        <div class="space-y-2.5 pt-1">
+          <div class="text-xs sm:text-sm font-extrabold text-theme-main">
+            أمثلة تُبطل حجة «لا يقع الأثر عند الجميع إذن لا سببية» (اضغط على أي مثال):
+          </div>
+          <div class="flex flex-wrap gap-2" id="counterexample-btns"></div>
+          <div id="counterexample-box" class="ed-parchment rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Neuropsychopharmacology & Sena Fazel (2009) -->
+        <div class="rounded-2xl p-4 sm:p-5 border space-y-2.5" style="background-color: var(--teal-soft); border-color: var(--border-main);">
+          <div class="font-extrabold text-sm text-theme-teal">🧪 منظور علم الأدوية العصبية والنفسية (Neuropsychopharmacology)</div>
+          <p class="text-xs sm:text-sm leading-[1.85] text-theme-main">
+            تؤدي المواد المؤثرة عقليًّا إلى اضطرابات حادة في <strong>النواقل العصبية</strong>، واختلال في <strong>الوظائف التنفيذية للدماغ</strong> و<strong>التحكم التثبيطي (Inhibitory Control)</strong>، وقد تحفز أعراضًا ذهانية حادة أو تفاقم استعدادات مرضية كامنة وفق طبيعة المادة والجرعة وتاريخ التعاطي والتفاعلات الدوائية المتزامنة.
+          </p>
+          <p class="text-xs sm:text-sm leading-[1.85] text-theme-main">
+            <strong>مرجع منهجي مذكور:</strong> تؤكد المراجعة المنهجية الموسعة للدكتورة <strong>سينا فاضل (Sena Fazel et al., 2009)</strong> في دورية <em dir="ltr">PLOS Medicine</em> حول الفصام والعنف أن الاضطرابات المصاحبة لتعاطي المواد المخدرة تمثل عاملًا حاسمًا ومضاعفًا رئيسيًّا يفسر الجانب الأكبر من ارتفاع خطر السلوك العنيف لدى المصابين بالاضطرابات الذهانية.
+          </p>
+          <p class="text-xs font-bold text-theme-gold">
+            الضابط المتوازن: استبعاد المخدرات بدعوى التعميم السطحي مجانبة للعلم، كما أن إدراجها ضمن الفرضيات لا يعني الجزم القطعي بكونها السبب الأوحد دون دليل جنائي ومخبري مستقل.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.2 Sexual Conflict Dialectics (3 Interactive Toggle Cards) -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٢. جدلية الصراع الجنسي: ثلاث فواصل سريرية دقيقة</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            التسرع في جعل الإشارات العابرة للصراع الجنسي علة حصرية للقتل يخلط بين مفاهيم متباينة. بدّل داخل كل بطاقة للمقارنة:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="conflict-cards"></div>
+
+        <!-- Fasting & Delayed Gratification Rule -->
+        <div class="ed-parchment rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="font-extrabold text-sm text-theme-gold">⚖️ القاعدة السريرية المقررة ونموذج «الصيام»</div>
+          <p class="font-amiri text-base sm:text-lg font-bold leading-[1.9] text-theme-main">
+            «ليست الصحة النفسية متوقفة على إشباع كل رغبة أو نزوة يجدها الإنسان في نفسه، بل إن القدرة على تأجيل الإشباع (Delayed Gratification) وممارسة التحكم التثبيطي وتوجيه السلوك وفق القيم والمبادئ الأخلاقية والغايات طويلة الأجل هي جوهر الوظائف التنفيذية السليمة ومؤشر نضج الشخصية والتنظيم الذاتي.»
+          </p>
+          <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+            <strong>مثال الصيام:</strong> الصائم الذي يشتد به العطش والجوع يمتنع بمحض إرادته تعبّدًا وتعهّدًا لضميره ودينه؛ ولا يُعدّ امتناعه كبتًا مرضيًّا مدمرًا، بل ممارسة عليا للتنظيم الذاتي والتحكم في الدوافع.
+          </p>
+        </div>
+
+        <!-- Balanced Critique & Governing Rule -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="ed-soft rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
+            <strong class="block text-theme-teal mb-1">نقد إسقاط «ضغط الأقليات» (Minority Stress Model):</strong>
+            الاستشهاد بأبحاث الوصم والتمييز الاجتماعي للزعم بأن الامتناع الجنسي يقود بالضرورة إلى القتل إسقاط متعسف لا تسانده شروط القياس العلمي؛ فالنتائج المدروسة هناك ليست من جنس الجريمة العنيفة.
+          </div>
+          <div class="ed-soft rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
+            <strong class="block text-theme-teal mb-1">نقد الخطأ المقابل:</strong>
+            جعل الميول نفسها سببًا للجريمة يقع في الخطأ المنهجي عينه؛ فالميول الجنسية ليست مصنفة كاضطراب نفسي في المعايير السريرية المعاصرة (<span dir="ltr">DSM-5</span>)، ولا يوجد بحث علمي يثبت استلزامها لاضطراب البيدوفيليا.
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4 text-center border-2" style="background-color: var(--teal-soft); border-color: var(--teal-mid);">
+          <div class="text-xs font-extrabold text-theme-gold mb-1">القاعدة الحاكمة</div>
+          <p class="font-amiri text-base sm:text-lg font-bold text-theme-main">
+            «وجود الفكرة لا يعني إرادتها، ووجود الرغبة لا يعني وجوب إشباعها، ووجود الصراع لا يثبت إفضاءه إلى الجريمة.»
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.3 Interactive Simulator: Form vs Content of Thought (3 Patients) -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٣. محاكي «بنية التفكير مقابل مضمونه» — نموذج المرضى الثلاثة</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            اختر أحد المرضى الثلاثة لتلاحظ أن <strong>البنية المرضية تبقى ثابتة</strong> بينما <strong>المحتوى يتغير بحسب الثقافة</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="patient-buttons"></div>
+
+        <!-- Visual Split Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <!-- Locked Panel: Form of Thought -->
+          <div class="rounded-2xl p-4 sm:p-5 border-2 flex flex-col justify-between" style="background-color: var(--teal-soft); border-color: var(--teal-mid);">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#0E3A47] text-white">
+                <span>🔒 ثابت لا يتغير</span>
+              </div>
+              <h3 class="text-base font-black text-theme-teal">بنية التفكير وشكله (Form of Thought)</h3>
+              <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+                <strong>العَرَض والخلل الوظيفي واحد تمامًا في الحالات الثلاث:</strong> وهم التحكم الخارجي في الأفكار (خلل في الآليات المعرفية والعصبية كاضطراب التفكير الصوري <span dir="ltr">Formal Thought Disorder</span> والتفكك الإدراكي).
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t text-xs font-bold text-theme-teal" style="border-color: var(--border-main);">
+              التشخيص ينظر إلى هذا الخلل البنيوي لا إلى المفردات السطحية.
+            </div>
+          </div>
+
+          <!-- Dynamic Panel: Content of Thought -->
+          <div id="patient-content-panel" class="ed-parchment rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200"></div>
+        </div>
+
+        <div class="ed-soft rounded-xl p-4 text-xs sm:text-sm leading-[1.85] space-y-2">
+          <p>
+            <strong>قاعدة سيكوباثولوجية:</strong> المادة التي يتشكل منها العَرَض ليست هي العلة التي أحدثته؛ فلا يُقال إن التكنولوجيا أو الأجهزة الأمنية أو التدين أحدثت الفصام لمجرد تلبّس الضلالة بها.
+          </p>
+          <p class="text-theme-muted">
+            تؤكد <strong>مراجعات سوفو</strong> في دورية <em dir="ltr">Current Opinion in Psychiatry</em> تعقيد الحدود بين المعتقد الديني السليم والضلالة، وضرورة مراعاة السياق الثقافي ودرجة الاستبصار وعدم صلاحية محتوى المعتقد وحده معيارًا للتشخيص. كما أن الجمع بين العبادات (كصلاة الصبح وقراءة سورة الكهف والرقية والأذكار) والوقوع في معاصٍ (كشرب الخمر أو ما يُكنّى عنه بالطقوس الشيطانية) شائع في التجربة الإنسانية ولا يلزم منه اضطراب بنيوي في التفكير، بل يمثل في السياق الإسلامي مسلكًا متوقعًا من مذنب يرجو أن تتبع الحسنات السيئات فتمحوها.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="switchTab(1)" class="ed-card hover:border-[#C8A24A] text-theme-main text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          → السابق: الإطار والمراتب
+        </button>
+        <button type="button" onclick="switchTab(3)" class="inline-flex items-center gap-2 bg-[#0E3A47] hover:bg-[#134E5E] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+          <span>التالي: المزالق والـ 4Ps</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 3: المزالق الإحصائية والـ 4Ps (Sections 4.1, 4.2, 4.3)             -->
+    <!-- ====================================================================== -->
+    <section id="panel-3" class="tab-panel space-y-6">
+
+      <!-- 3.1 Moral Evaluation vs Clinical Description -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">١. التقويم الأخلاقي ≠ التوصيف السريري</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            ليس في المعايير الطبية مقياس يجعل استبشاع الجريمة دليلًا على شدة المرض العقلي؛ قارن بين الحالتين:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 sm:p-5 border" style="background-color: var(--danger-bg); border-color: var(--danger-border);">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-black text-base" style="color: var(--danger-text);">🎭 المحتال الذكي</h3>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/70 text-[#9E2626]">أشد قبحًا أخلاقيًّا</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-[1.85] text-theme-main">
+              يخطط بوعي فائق وخداع متقن لسلب مدخرات مئات المسنين؛ مدرك تمامًا لعواقب فعله، يتمتع بذكاء مرتفع ووظائف تنفيذية سليمة وقدرة على التخفي.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 sm:p-5 border" style="background-color: var(--teal-soft); border-color: var(--border-main);">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-black text-base text-theme-teal">🚪 المريض الذهاني المنعزل</h3>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/70 text-[#0E3A47]">أشد اضطرابًا سريريًّا</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-[1.85] text-theme-main">
+              مصاب بفصام حاد وضلالات اضطهادية جسيمة يعتقد فيها أن الناس يتآمرون لقتله، ومع ذلك يظل منطويًا على نفسه في غرفته ولا يؤذي أحدًا في حياته.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Interactive Conditional Probability Clarifier -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٢. مغالطة قلب الاحتمال الشرطي (Fallacy of the Transposed Conditional)</h2>
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--gold-soft); color: var(--gold-dark);">الاستدلال البايزي</span>
+        </div>
+
+        <!-- Visual Equation Banner -->
+        <div class="ed-parchment rounded-2xl p-4 sm:p-5 text-center space-y-3">
+          <div dir="ltr" class="inline-flex flex-wrap items-center justify-center gap-3 text-base sm:text-xl font-black text-theme-main bg-white/80 dark:bg-black/20 px-4 py-3 rounded-xl border" style="border-color: var(--border-parchment);">
+            <button type="button" id="bayes-left" onclick="selectBayes('left')" class="px-3 py-1.5 rounded-lg border-2 transition cursor-pointer" style="border-color: var(--teal-mid); background-color: var(--teal-soft); color: var(--teal-mid);">
+              P(العنف | الاضطراب)
+            </button>
+            <span class="text-2xl text-[#B64238]">≠</span>
+            <button type="button" id="bayes-right" onclick="selectBayes('right')" class="px-3 py-1.5 rounded-lg border-2 transition cursor-pointer" style="border-color: var(--border-main); background-color: var(--bg-card); color: var(--text-main);">
+              P(الاضطراب | العنف)
+            </button>
+          </div>
+          <p class="text-xs text-theme-muted font-semibold">اضغط على أي طرف من طرفي المعادلة لقراءة معناه الدقيق بالعربية:</p>
+          <div id="bayes-explain" class="ed-card rounded-xl p-4 text-sm text-right leading-[1.85]"></div>
+        </div>
+      </div>
+
+      <!-- 3.3 Correlation vs Causation (Judea Pearl) & Ecological Fallacy -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٣. وهم الارتباط والسببية ومغالطة الانتقال الوبائي</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+            استقرت أبحاث الاستدلال السببي (كما في أعمال <strong>جوديا بيرل Judea Pearl</strong>) على التفريق الصارم بين الملاحظة والتدخل المباشر:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="ed-soft rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm text-theme-teal">الملاحظة المجردة</div>
+              <div class="text-xs text-theme-muted">احتمال وقوع النتيجة عند مجرد رصد العامل</div>
+            </div>
+            <span dir="ltr" class="font-black text-sm sm:text-base px-3 py-1.5 rounded-lg bg-white/80 dark:bg-black/25 text-theme-main border" style="border-color: var(--border-main);">P(Y | X)</span>
+          </div>
+          <div class="ed-soft rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm text-theme-gold">التدخل السببي المباشر</div>
+              <div class="text-xs text-theme-muted">احتمال وقوع النتيجة عند التدخل لتغيير العامل</div>
+            </div>
+            <span dir="ltr" class="font-black text-sm sm:text-base px-3 py-1.5 rounded-lg bg-white/80 dark:bg-black/25 text-theme-main border" style="border-color: var(--border-main);">P(Y | do(X))</span>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Reveal Cards -->
+        <div class="space-y-2">
+          <div class="text-xs sm:text-sm font-extrabold text-theme-main">اضغط على كل بطاقة لـ «كشف العلة الحقيقية»:</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="correlation-cards"></div>
+        </div>
+
+        <div class="ed-parchment rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
+          <strong class="text-theme-gold">مغالطة الانتقال الوبائي (Ecological Fallacy):</strong>
+          إثبات أن عاملًا ما يرفع خطر النتيجة على مستوى المجتمع ككل بنسبة معينة لا يسوّغ بحال القطع بأن ذلك العامل هو الذي أحدث النتيجة لدى فرد بعينه في واقعة خاصة ومحددة.
+        </div>
+      </div>
+
+      <!-- 3.4 Interactive Visual Simulator: 4Ps Bridge Collapse Lab -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-theme-teal">🌉 مختبر النموذج التفاعلي التراكمي (4Ps) — انهيار الجسر</h2>
+            <p class="text-xs sm:text-sm text-theme-muted mt-0.5">
+              حرّك المفاتيح الأربعة أدناه لترى كيف ينتج الانهيار (أو السلوك الجنائي المركب) عن تفاعل العوامل لا عن عامل منفرد:
+            </p>
+          </div>
+          <button type="button" onclick="resetBridge()" class="choice-chip text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            ↺ إعادة الضبط
+          </button>
+        </div>
+
+        <!-- Inline SVG Bridge Visualization -->
+        <div class="ed-soft rounded-2xl p-3 sm:p-4 overflow-hidden">
+          <svg id="bridge-svg" viewBox="0 0 640 215" class="w-full h-auto max-h-[240px] block mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="محاكاة بصرية لنموذج انهيار الجسر والعوامل التراكمية الأربعة">
+            <!-- Sky & River Background -->
+            <rect x="0" y="0" width="640" height="175" rx="12" fill="#E9F2F5"></rect>
+            <rect x="0" y="165" width="640" height="50" rx="8" fill="#134E5E" opacity="0.22"></rect>
+            <path d="M0,175 Q80,168 160,175 T320,175 T480,175 T640,175" fill="none" stroke="#134E5E" stroke-width="2" opacity="0.45"></path>
+
+            <!-- Precipitating: Heavy Rain Group -->
+            <g id="svg-rain" class="bridge-part" opacity="0">
+              <path d="M120,24 Q140,10 165,20 Q188,8 212,22 Q232,18 242,32 L114,32 Z" fill="#5D7B87" opacity="0.85"></path>
+              <path d="M390,22 Q415,8 440,18 Q465,8 490,22 Q510,20 518,32 L384,32 Z" fill="#5D7B87" opacity="0.85"></path>
+              <g stroke="#29708A" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                <line x1="145" y1="40" x2="137" y2="62"></line>
+                <line x1="180" y1="42" x2="172" y2="66"></line>
+                <line x1="215" y1="38" x2="207" y2="60"></line>
+                <line x1="415" y1="40" x2="407" y2="62"></line>
+                <line x1="450" y1="42" x2="442" y2="66"></line>
+                <line x1="485" y1="38" x2="477" y2="60"></line>
+              </g>
+            </g>
+
+            <!-- Bridge Banks -->
+            <rect x="0" y="112" width="110" height="68" fill="#637E87"></rect>
+            <rect x="530" y="112" width="110" height="68" fill="#637E87"></rect>
+
+            <!-- Bridge Pillars -->
+            <rect x="175" y="118" width="28" height="72" rx="3" fill="#46636E"></rect>
+            <rect x="437" y="118" width="28" height="72" rx="3" fill="#46636E"></rect>
+
+            <!-- Protective: Auxiliary Support Struts & Safety Beacon -->
+            <g id="svg-protective" class="bridge-part" opacity="1">
+              <line x1="110" y1="162" x2="175" y2="122" stroke="#0F7656" stroke-width="5" stroke-linecap="round"></line>
+              <line x1="530" y1="162" x2="465" y2="122" stroke="#0F7656" stroke-width="5" stroke-linecap="round"></line>
+              <line x1="203" y1="158" x2="320" y2="122" stroke="#0F7656" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 3"></line>
+              <line x1="437" y1="158" x2="320" y2="122" stroke="#0F7656" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 3"></line>
+              <!-- Warning Beacon on Left Bank -->
+              <rect x="76" y="84" width="6" height="28" fill="#0E3A47"></rect>
+              <circle cx="79" cy="80" r="8" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="79" y="65" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10" font-weight="800" fill="#0D5C3E">إنذار ودعم واقٍ</text>
+            </g>
+
+            <!-- Bridge Deck Group (can buckle when collapsed) -->
+            <g id="svg-deck" class="bridge-part">
+              <!-- Main Deck -->
+              <rect x="102" y="106" width="436" height="16" rx="4" fill="#0E3A47"></rect>
+              <!-- Steel Arch / Truss -->
+              <path d="M110,106 Q320,42 530,106" fill="none" stroke="#134E5E" stroke-width="4.5"></path>
+              <g stroke="#134E5E" stroke-width="2" opacity="0.65">
+                <line x1="189" y1="81" x2="189" y2="106"></line>
+                <line x1="254" y1="69" x2="254" y2="106"></line>
+                <line x1="320" y1="64" x2="320" y2="106"></line>
+                <line x1="386" y1="69" x2="386" y2="106"></line>
+                <line x1="451" y1="81" x2="451" y2="106"></line>
+              </g>
+
+              <!-- Predisposing: Original Structural Cracks -->
+              <g id="svg-cracks" class="bridge-part" opacity="0">
+                <polyline points="184,125 191,138 183,152 193,166" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="448,124 442,140 452,155 445,170" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="315,107 322,115 317,121" fill="none" stroke="#FBBF24" stroke-width="2.5"></polyline>
+              </g>
+
+              <!-- Perpetuating: Corrosion & Rust on Steel -->
+              <g id="svg-rust" class="bridge-part" opacity="0">
+                <path d="M160,106 Q320,44 480,106" fill="none" stroke="#C25E1A" stroke-width="5" stroke-dasharray="10 6" opacity="0.9"></path>
+                <rect x="210" y="108" width="220" height="5" rx="2" fill="#C25E1A" opacity="0.85"></rect>
+              </g>
+
+              <!-- Precipitating: Heavy Truck -->
+              <g id="svg-truck" class="bridge-part" opacity="0">
+                <rect x="258" y="68" width="84" height="30" rx="4" fill="#B64238" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                <rect x="344" y="77" width="26" height="21" rx="3" fill="#C8A24A" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                <rect x="352" y="81" width="12" height="9" rx="1.5" fill="#E8F2F5"></rect>
+                <circle cx="276" cy="100" r="6.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <circle cx="324" cy="100" r="6.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <circle cx="356" cy="100" r="6.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="300" y="87" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">حمولة ثقيلة</text>
+              </g>
+            </g>
+
+            <!-- Status Label Overlay -->
+            <g id="svg-status-badge">
+              <rect x="205" y="180" width="230" height="26" rx="13" fill="#0E3A47"></rect>
+              <text id="svg-status-text" x="320" y="197" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">الجسر مستقر وسليم</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 4 Interactive Factor Switches -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="bridge-switches"></div>
+
+        <!-- Live Risk Meter & Clinical Projection -->
+        <div id="bridge-diagnosis" class="rounded-2xl p-4 sm:p-5 border space-y-2.5 transition-all duration-200"></div>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="switchTab(2)" class="ed-card hover:border-[#C8A24A] text-theme-main text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          → السابق: السببية والدوافع
+        </button>
+        <button type="button" onclick="switchTab(4)" class="inline-flex items-center gap-2 bg-[#0E3A47] hover:bg-[#134E5E] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+          <span>التالي: أمراض الاستدلال والفحص</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 4: أمراض الاستدلال والفحص (Sections 5 & 6)                         -->
+    <!-- ====================================================================== -->
+    <section id="panel-4" class="tab-panel space-y-6">
+
+      <!-- 4.1 Cognitive Biases & Politicization -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">١. «المرض المعرفي» وتسييس الحوادث الجنائية</h2>
+          <span class="text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--danger-bg); color: var(--danger-text);">انحراف استدلالي منهجي</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+          وصف مجازي لانحراف استدلالي يُخضع التحليل للتحيزات المسبقة، ويتجلى في مظهرين رئيسيين يدرسهما علم النفس المعرفي:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="ed-soft rounded-2xl p-4">
+            <h3 class="font-extrabold text-sm text-theme-teal mb-1">🎯 الاستدلال المدفوع بالدوافع (Motivated Reasoning)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">
+              تطويع قواعد المنطق ومسالك الاستدلال لخدمة غايات نفسية وأيديولوجية مسبقة بدلًا من البحث المحايد عن الحقيقة.
+            </p>
+          </div>
+          <div class="ed-soft rounded-2xl p-4">
+            <h3 class="font-extrabold text-sm text-theme-teal mb-1">🔎 الانحياز التأكيدي (Confirmation Bias)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">
+              الانتقاء المبتسر للقرائن والشهادات التي تثبت صحة الفرضية المحبوبة، وإغفال كل ما يناقضها أو يفندها.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Map of Pre-determined Conclusions -->
+        <div class="ed-parchment rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="font-extrabold text-sm text-theme-main">خريطة الاستنتاجات المسبقة (اختر الموقف الأيديولوجي لترى النتيجة المتوقعة سلفًا):</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bias-lens-btns"></div>
+          <div id="bias-lens-output" class="ed-card rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Football Fans Analogy + Falsifiability Test -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="ed-soft rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-sm text-theme-teal">⚽ تشبيه مشجعي كرة القدم والحَكَم</div>
+            <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+              عندما يغيب الميزان الموحّد، يُحكم على قرار الحَكَم بأنه عدل أو ظلم ليس بناءً على قانون اللعبة، بل بحسب هوية الفريق المستفيد من القرار؛ فيتحول التفسير من فرضية قابلة للاختبار إلى عقيدة محصنة من النقد.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 border-2 space-y-2.5" style="background-color: var(--teal-soft); border-color: var(--teal-mid);">
+            <div class="font-extrabold text-sm text-theme-teal">🧪 اختبار النزاهة المعرفية (سؤال التكذيب الحاسم)</div>
+            <p class="font-amiri text-base font-bold text-theme-main leading-relaxed">
+              «ما هو نوع الدليل والمعطيات التي لو ظهرت للباحث لحملته على التراجع عن فرضيته وترجيح فرضية منافسة؟»
+            </p>
+            <button type="button" onclick="toggleFalsifyNote()" class="choice-chip text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+              🔍 كيف نكشف تباين موازين الأدلة؟
+            </button>
+            <div id="falsify-note" class="hidden text-xs leading-relaxed text-theme-main pt-1">
+              يظهر الخلل حين يكتفي المعلق بأدنى شبهة أو منشور فيسبوكي لإثبات ما يوافق مذهبه، بينما يطالب ببراهين قطعية تعجيزية لكل ما يخالفه!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 Disciplined Forensic Clinical Pathway -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-theme-teal">٢. المسار العلمي المنضبط للفحص الجنائي الشرعي</h2>
+            <p class="text-xs sm:text-sm text-theme-muted mt-0.5">
+              لا يتيح مقطع فيديو منشور استيفاء الحدود الدنيا للتشخيص النزيه. اضغط على الإجراءات الخمسة لإتمام قائمة التحقق المؤسسية:
+            </p>
+          </div>
+          <span id="forensic-count" class="text-xs font-extrabold px-3 py-1 rounded-full" style="background-color: var(--warn-bg); color: var(--warn-text);">٠ / ٥ مكتملة</span>
+        </div>
+
+        <div class="space-y-2.5" id="forensic-checklist"></div>
+
+        <div id="forensic-status" class="rounded-xl p-3.5 text-xs sm:text-sm font-bold border"></div>
+
+        <!-- Unconscious Patient Analogy + Tunisia Mental Health Reform Note -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="ed-parchment rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-sm text-theme-gold">🩺 مثال «الطبيب الحاذق أمام المريض فاقد الوعي»</div>
+            <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+              بينما يتنازع الحاضرون أسباب الإغماء (قلة النوم، هبوط السكر، دواء جديد، قلق السفر)، يصرّح الطبيب الحاذق بعجزه عن الجزم قبل فحص المؤشرات الحيوية وقياس سكر الدم ومراجعة التاريخ الدوائي. <strong>فالتوقف عند قصور الأدلة أعلى درجات الرسوخ العلمي لا عجزًا في المعرفة.</strong>
+            </p>
+          </div>
+          <div class="ed-soft rounded-2xl p-4 space-y-1.5">
+            <div class="font-extrabold text-sm text-theme-teal">🏥 إصلاح منظومة الصحة النفسية في تونس</div>
+            <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+              المطالبة بإصلاح منظومة الصحة النفسية في تونس وتيسير الوصول إلى العلاج ومكافحة الوصم الاجتماعي مطالب مشروعة واستحقاقها أصيل وقائم بذاته، ولا تحتاج لتمريرها إلى تفسيرات متعجلة أو ابتزاز عاطفي بركوب مأساة الجريمة.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="switchTab(3)" class="ed-card hover:border-[#C8A24A] text-theme-main text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          → السابق: المزالق والـ 4Ps
+        </button>
+        <button type="button" onclick="switchTab(5)" class="inline-flex items-center gap-2 bg-[#0E3A47] hover:bg-[#134E5E] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+          <span>التالي: آثار التداول والأخلاق</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 5: آثار التداول والأخلاق + الخاتمة (Sections 7 & 8)                -->
+    <!-- ====================================================================== -->
+    <section id="panel-5" class="tab-panel space-y-6">
+
+      <!-- 5.1 Psychotraumatology & Feedback Loop -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">١. الأثر السيكولوجي للتعرض غير المباشر (علم نفس الصدمات)</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            ينقض علم نفس الصدمات (<span dir="ltr">Psychotraumatology</span>) وهم اقتصار الأذى على الشهود المباشرين؛ فالتعرض المتكرر للمشاهد القاسية رقميًّا يُحدث ثلاثة أعراض خطيرة:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="ed-soft rounded-2xl p-4">
+            <h3 class="font-extrabold text-sm text-theme-teal mb-1">👁️ الاقتحام المعرفي</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">
+              استحضار لاإرادي للصور الذهنية الفظيعة والمشاهد الدموية عند إغماض العينين.
+            </p>
+          </div>
+          <div class="ed-soft rounded-2xl p-4">
+            <h3 class="font-extrabold text-sm text-theme-teal mb-1">💓 فرط الاستثارة الفيزيولوجية (Hyperarousal)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">
+              اضطرابات حادة في النوم، وتوتر مستمر، وتسارع في ضربات القلب عند تذكر المشهد.
+            </p>
+          </div>
+          <div class="ed-soft rounded-2xl p-4">
+            <h3 class="font-extrabold text-sm text-theme-teal mb-1">⚡ تنشيط الصدمات الكامنة (Trauma Triggers)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">
+              تحفيز خبرات الفقد والعنف السابقة لدى الفئات الهشة، وخاصة الأطفال والمراهقين وذوي الاستعداد المرضي.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Feedback Loop (Science Advances) -->
+        <div class="ed-parchment rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-theme-main">🔄 الحلقة المفرغة للاستثارة والاستهلاك (دراسة <em dir="ltr">Science Advances</em>)</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-black/25 text-theme-teal">~٥٠٠٠ مشارك على مدى ٣ سنوات</span>
+          </div>
+          <p class="text-xs text-theme-muted">اضغط على أي مرحلة في الحلقة لاستعراض آلية التغذية الرجعية السلبية:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="loop-steps"></div>
+          <div id="loop-detail" class="ed-card rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- 5.2 Sociological Effects & Behavioral Contagion -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-theme-teal">٢. الأثر السوسيولوجي والعدوى السلوكية</h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">
+            اضغط على كل مفهوم لتوسيع الشرح والمثال الواقعي من الدراسة:
+          </p>
+        </div>
+
+        <div class="space-y-2.5" id="socio-accordions"></div>
+      </div>
+
+      <!-- 5.3 Ethics, Victimology & Tech Platforms -->
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-theme-teal">٣. البعد الأخلاقي وعلم الضحايا ومسؤولية المنصات</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 sm:p-5 border space-y-2" style="background-color: var(--danger-bg); border-color: var(--danger-border);">
+            <h3 class="font-extrabold text-sm" style="color: var(--danger-text);">🛡️ الإيذاء الثانوي (Secondary Victimization)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+              يقرر علم الضحايا (<span dir="ltr">Victimology</span>) أن استباحة مأساة أسر الضحايا وتحويل جثامينهم وأوجاعهم إلى مادة للمشاهدة وحصد التفاعل الرقمي («الإعجابات والمشاركات») يُلحق بهم معاناة إضافية، ويجدد فجيعتهم ويحرمهم من السكينة.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 sm:p-5 border space-y-2" style="background-color: var(--teal-soft); border-color: var(--border-main);">
+            <h3 class="font-extrabold text-sm text-theme-teal">📱 مساءلة المنصات التكنولوجية الكبرى (ميتا / فيسبوك)</h3>
+            <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+              تمتلك هذه الشركات أدوات تعرف آلي وخوارزميات دقيقة تحجب بها المحتوى السياسي في ثوانٍ (كما برهن مهندسو موقع <strong>«مشروع أمة»</strong> تجريبيًّا حين حُجبت صورة الشهيد <strong>محمد الزواري</strong> خلال <strong>٣٠ ثانية</strong> فقط)، ومع ذلك تتراخى في كبح مقاطع الجرائم المفجعة لساعات وأيام؛ مما يفرض على الدولة والمؤسسات القانونية مساءلة هذه المنصات وملاحقة النشر الرقمي غير المسؤول.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.4 Concluding Synthesis -->
+      <div class="rounded-2xl p-5 sm:p-7 border-2 text-center space-y-3 shadow-md" style="background-color: var(--bg-parchment); border-color: var(--gold);">
+        <span class="inline-block text-xs font-extrabold px-3.5 py-1 rounded-full bg-[#0E3A47] text-[#F3D891]">خاتمة تركيبية · فضيلة التفكير العلمي وحدود المعرفة</span>
+        <p class="font-amiri text-lg sm:text-xl font-bold text-theme-main leading-[1.95] max-w-3xl mx-auto">
+          «لا يتميز المتخصص الرصين بكثرة استظهار المصطلحات الأجنبية ولا بنسج روايات متماسكة ظاهريًّا؛ بل تتجلى كفاءته في وعيه بحدود ما تثبته الأدلة، وقدرته على الفصل بين <strong>الممكن والراجح والمقطوع به</strong>، واستعداده للتوقف عن إطلاق الأحكام حيث ينتهي الدليل.»
+        </p>
+        <p class="text-xs sm:text-sm text-theme-muted max-w-2xl mx-auto leading-relaxed">
+          إن واجب الباحث والناقد يقتضي الكف عن تحويل مآسي الناس ودماء الضحايا إلى مختبرات لتسجيل النقاط الأيديولوجية؛ فالعلم لا يُكتسب باستعارة مفرداته، بل بالانضباط الصارم لمناهجه وشروطه الاستدلالية ومواثيقه الأخلاقية.
+        </p>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="switchTab(4)" class="ed-card hover:border-[#C8A24A] text-theme-main text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          → السابق: أمراض الاستدلال والفحص
+        </button>
+        <button type="button" onclick="switchTab(6)" class="inline-flex items-center gap-2 bg-[#C8A24A] hover:brightness-105 text-[#0E3A47] text-sm font-extrabold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+          <span>التالي: اختبر فهمك (٨ أسئلة)</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 6: اختبر فهمك (٨ أسئلة تطبيقية)                                   -->
+    <!-- ====================================================================== -->
+    <section id="panel-6" class="tab-panel space-y-5">
+      <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-theme-teal">اختبر فهمك لمحتوى الحلقة (٨ أسئلة تطبيقية)</h2>
+            <p class="text-xs sm:text-sm text-theme-muted mt-0.5">
+              أسئلة سيناريو مباشرة تقيس استيعابك للقواعد السريرية والمعرفية والإحصائية والأخلاقية في الدراسة:
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div id="quiz-score-pill" class="text-sm font-black px-4 py-1.5 rounded-full" style="background-color: var(--teal-soft); color: var(--teal-mid);">
+              النتيجة: ٠ / ٨
+            </div>
+            <button type="button" onclick="resetQuiz()" class="choice-chip text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl cursor-pointer">
+              ↺ إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Progress Track -->
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--border-main);">
+          <div id="quiz-progress-bar" class="h-full bg-[#134E5E] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Final Mastery Summary (appears when all 8 answered) -->
+        <div id="quiz-summary" class="hidden rounded-2xl p-4 sm:p-5 border-2 text-center space-y-1.5"></div>
+
+        <!-- Questions List -->
+        <div id="quiz-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Tab Footer Nav -->
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="switchTab(5)" class="ed-card hover:border-[#C8A24A] text-theme-main text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          → السابق: آثار التداول والأخلاق
+        </button>
+        <button type="button" onclick="switchTab(1)" class="choice-chip text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+          العودة إلى البداية ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t py-5 px-4 text-center text-xs text-theme-muted" style="background-color: var(--bg-card); border-color: var(--border-main);">
+    <p class="font-bold text-theme-main">دليل تفاعلي لدراسة «في التفسير النفسي للجريمة وحدود الاستدلال العلمي»</p>
+    <p class="mt-1">مبني حصريًّا على مفاهيم النص وأمثلته ومراجعه المذكورة دون أي إضافات خارجية.</p>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    /* ======================== DATA DEFINITIONS ======================== */
+
+    // Tab 1: Dual Lenses
+    const LENSES = {
+      1: {
+        title: 'زاوية علم النفس المرضي (Psychopathology) والعلوم العصبية والأدوية النفسية',
+        body: 'تُعنى هذه الزاوية بضبط المفاهيم السريرية بدقة، وتحديد ما يثبته الفحص السريري وما يعجز عن إثباته بمفرده، وبيان الشروط العلمية اللازمة لانتقال الباحث من مجرد رصد العَرَض الظاهر إلى تحديد الدينامية المفسرة للسلوك.'
+      },
+      2: {
+        title: 'زاوية نظرية المعرفة (Epistemology) ومناهج الاستدلال السببي والبحث التجريبي',
+        body: 'تُعنى هذه الزاوية بتحرير شروط الانتقال المنطقي المنضبط عبر أربع مراحل متسلسلة: من الملاحظة الأولية ← إلى صياغة الفرضية ← ومن الفرضية إلى الترجيح الإحصائي ← ومن الترجيح إلى إثبات الرابطة السببية المباشرة.'
+      }
+    };
+
+    // Tab 1: 4-Step Clinical Ladder
+    const CLINICAL_LADDER = [
+      {
+        num: '١',
+        title: 'التشخيص',
+        en: 'Diagnosis',
+        def: 'تصنيف المظاهر السريرية والأعراض ضمن فئة مرضية معتمدة وفق المعايير الدولية.',
+        limits: 'يثبت وجود المتلازمة المرضية، لكنه يعجز بمفرده عن تحديد سبب صدور سلوك إجرامي محدد في لحظة زمنية معينة.'
+      },
+      {
+        num: '٢',
+        title: 'الصياغة السريرية',
+        en: 'Formulation',
+        def: 'رسم خريطة دينامية تتناول تفاعل العوامل المهيئة والمرسبة والمديمة والواقية للمريض.',
+        limits: 'تبني فرضيات حول آليات تطور الحالة ونقاط الضعف، لكنها تظل نموذجًا تفسيريًّا يحتاج إلى اختبار مستمر.'
+      },
+      {
+        num: '٣',
+        title: 'التفسير السببي',
+        en: 'Causal Explanation',
+        def: 'إثبات الرابطة العلية المباشرة التي أدت من الحالة النفسية إلى صدور الفعل الجنائي دون غيره.',
+        limits: 'تتطلب براهين مستقلة تربط الخلل الذهني أو الانفعالي بسياق الجريمة تحديدًا، ولا تكفي فيها مجرد المصاحبة.'
+      },
+      {
+        num: '٤',
+        title: 'المسؤولية الجنائية',
+        en: 'Legal Responsibility',
+        def: 'حكم قضائي وقانوني يقدّر مدى إدراك الفاعل واختياره وقدرته على التحكم وقت ارتكاب الجرم.',
+        limits: 'قد يثبت إصابة الفاعل باضطراب عقلي جسيم، ومع ذلك لا تنفي المحكمة مسؤوليته الجنائية إذا ثبت وعيه بالجرم وتخطيطه له.'
+      }
+    ];
+
+    // Tab 1: House Fire Lab Factors
+    const FIRE_FACTORS = [
+      { id: 'smoking', label: 'صاحب المنزل مدخّن', icon: '🚬' },
+      { id: 'wiring', label: 'التمديدات الكهربائية قديمة', icon: '⚡' },
+      { id: 'gas', label: 'وجود موقد غاز', icon: '🔥' },
+      { id: 'matches', label: 'وجود أعواد ثقاب', icon: '🧨' }
+    ];
+    let fireState = { smoking: true, wiring: true, gas: false, matches: false };
+
+    // Tab 2: 4 Causality Types
+    const CAUSE_TYPES = [
+      {
+        title: 'السبب الضروري',
+        en: 'Necessary Cause',
+        desc: 'العامل الذي لا يمكن للنتيجة أن تقع في غيابه مطلقًا.'
+      },
+      {
+        title: 'السبب الكافي',
+        en: 'Sufficient Cause',
+        desc: 'العامل الذي يؤدي وجوده حتمًا إلى وقوع النتيجة بمفرده.'
+      },
+      {
+        title: 'عامل الخطر',
+        en: 'Risk Factor',
+        desc: 'متغير إحصائي يزيد من احتمالية وقوع النتيجة مقارنةً بغيابه، ولا يُشترط تحقق النتيجة عند كل من تعرض له.'
+      },
+      {
+        title: 'العامل المساهم',
+        en: 'Contributory Factor',
+        desc: 'عنصر يدخل ضمن شبكة تفاعلية تعزز حدوث الأثر، دون أن يُشترط استقلاله بإحداث النتيجة بمفرده.'
+      }
+    ];
+
+    // Tab 2: Logic Counterexamples
+    const COUNTEREXAMPLES = [
+      {
+        title: 'التدخين وسرطان الرئة',
+        text: 'لو صح نفي السببية بحجة عدم تحتم وقوع الأثر عند الجميع، لوجب منطقيًّا نفي العلاقة بين التدخين وسرطان الرئة لأن ليس كل مدخن يُصاب بالسرطان.'
+      },
+      {
+        title: 'الصدمات النفسية والمرض',
+        text: 'بالمقياس الخاطئ نفسه، لوجب نفي أثر الصدمات النفسية في نشوء الاضطرابات لأن بعض من تعرضوا لصدمات لم يمرضوا.'
+      },
+      {
+        title: 'الأمراض العقلية والعنف',
+        text: 'ولوجب أيضًا نفي علاقة الأمراض العقلية بالسلوك العنيف مطلقًا لأن جمهور المصابين باضطرابات نفسية لا يرتكبون جرائم.'
+      },
+      {
+        title: 'حزام الأمان وحوادث السير',
+        text: 'وكذلك يبطل القول بأن عدم ارتداء حزام الأمان يزيد من وفيات حوادث السير لأن ملايين يقودون دونه ولا يموتون!'
+      }
+    ];
+
+    // Tab 2: Sexual Conflict Toggle Cards
+    const CONFLICT_PAIRS = [
+      {
+        id: 0,
+        aTitle: 'الفكرة الاقتحامية (Intrusive Thought)',
+        aDesc: 'فكرة جنسية أو عنيفة قد تداهم الذهن دون أن يكون الشخص راغبًا في تحقيق مضمونها، بل قد تثير نفوره واشمئزازه وخوفه.',
+        bTitle: 'الرغبة والنوايا',
+        bDesc: 'ميل إرادي مقصود نحو تحقيق الفعل؛ ومن الخطأ السريري المساواة بين مجرد ورود الفكرة وبين إرادتها أو التخطيط لتنفيذها.'
+      },
+      {
+        id: 1,
+        aTitle: 'المحتوى المنافر للأنا (Egodystonic)',
+        aDesc: 'أفكار تمثل عبئًا نفسيًّا يقاومه الفرد؛ فالخوف من الشذوذ أو البيدوفيليا مثلًا لا يعني اتصاف الفرد بهما، بل قد يعكس رعبًا من الوقوع فيهما.',
+        bTitle: 'المحتوى المتسق مع الأنا (Egosyntonic)',
+        bDesc: 'محتوى نفسي يتوافق مع صورة الفرد عن ذاته وقيمه ولا يشعر تجاهه بنفور داخلي أو صراع مقاوم.'
+      },
+      {
+        id: 2,
+        aTitle: 'الكف والامتناع الإرادي (Inhibition / Suppression)',
+        aDesc: 'ممارسة واعية للتحكم والضبط الذاتي وتوجيه السلوك بحسب المبادئ والقيم (كما في الصيام وتأجيل الإشباع).',
+        bTitle: 'الكبت اللاواعي (Repression)',
+        bDesc: 'مفهوم سيكوديناميكي يقوم على نفي غير واعٍ للدافع خارج نطاق الإدراك، ويختلف جوهريًّا عن الامتناع الواعي المنضبط.'
+      }
+    ];
+    let conflictToggle = [0, 0, 0]; // 0 = Side A, 1 = Side B
+
+    // Tab 2: 3 Patients Simulator
+    const PATIENTS = [
+      {
+        id: 0,
+        label: 'المريض ١: بيئة متدينة',
+        env: 'المخزون الثقافي الديني',
+        delusion: 'ينسب التحكم الخارجي في أفكاره إلى قوى غيبية وتأثير الجن والشياطين أو الملائكة.',
+        verdict: 'لا يسوغ ادعاء أن التدين هو الذي أحدث الاضطراب لمجرد أن الضلالة تلبّست بمفردات دينية.'
+      },
+      {
+        id: 1,
+        label: 'المريض ٢: بيئة تقنية',
+        env: 'المخزون الثقافي التكنولوجي',
+        delusion: 'ينسب التحكم الخارجي في أفكاره إلى رقاقة إلكترونية خفية زُرعت في جسده، أو إلى الأقمار الصناعية والذكاء الاصطناعي.',
+        verdict: 'لا يسوغ ادعاء أن التكنولوجيا أو النظريات الفيزيائية هي التي أحدثت الفصام لمجرد أن المريض يزعم تحكمها فيه.'
+      },
+      {
+        id: 2,
+        label: 'المريض ٣: بيئة سياسية',
+        env: 'المخزون الثقافي السياسي والأمني',
+        delusion: 'ينسب التحكم الخارجي في أفكاره إلى أجهزة استخبارات أجنبية ومؤامرات أمنية تتجسس على أفكاره.',
+        verdict: 'لا يسوغ ادعاء أن الأجهزة الأمنية أو السياسة هي التي ولّدت العَرَض الذهاني لمجرد حضورها في محتوى الضلالة.'
+      }
+    ];
+
+    // Tab 3: Correlation vs Causation Reveal Cards
+    const CORRELATION_ITEMS = [
+      {
+        icon: '🚒',
+        obs: 'كلما زاد عدد سيارات الإطفاء في موقع حريق، كان حجم الدمار أكبر.',
+        trap: 'استنتاج خاطئ: سيارات الإطفاء هي سبب زيادة الدمار!',
+        truth: 'العلة الثالثة المشتركة: شدة الحريق الكبيرة هي التي استدعت التدخل المكثف وخلّفت الدمار في آن واحد.'
+      },
+      {
+        icon: '☂️',
+        obs: 'يزداد شراء المظلات في الشتاء وتزداد حوادث الانزلاق في الشوارع في الوقت ذاته.',
+        trap: 'استنتاج خاطئ: شراء المظلة سبب لانزلاق الأفراد!',
+        truth: 'العلة الثالثة المشتركة: المطر الغزير هو الذي دفع الناس لشراء المظلات وأدّى إلى الانزلاق معًا.'
+      },
+      {
+        icon: '🩺',
+        obs: 'يراجع المصابون باضطرابات نفسية حادة العيادات النفسية بكثافة أعلى.',
+        trap: 'استنتاج خاطئ: زيارة الطبيب هي التي أحدثت المرض!',
+        truth: 'العلة الحقيقية: شدة المعاناة المرضية هي التي دفعت المريض إلى طلب الرعاية الطبية.'
+      }
+    ];
+    let revealedCorr = [false, false, false];
+
+    // Tab 3: 4Ps Bridge Model
+    const BRIDGE_FACTORS = [
+      {
+        key: 'predisposing',
+        title: 'عوامل مهيئة (Predisposing)',
+        bridgeText: 'العيوب الإنشائية الأصلية في تصميم الجسر عند بنائه.',
+        clinicalText: 'الاستعداد الجيني والمرضي السابق، والصدمات المبكرة.',
+        type: 'warn'
+      },
+      {
+        key: 'perpetuating',
+        title: 'عوامل مديمة (Perpetuating)',
+        bridgeText: 'تآكل الحديد المستمر وإهمال أعمال الصيانة الدورية لسنوات.',
+        clinicalText: 'النزاعات الأسرية المزمنة، التهميش، وغياب الدعم العلاجي.',
+        type: 'warn'
+      },
+      {
+        key: 'precipitating',
+        title: 'عوامل مرسبة (Precipitating)',
+        bridgeText: 'هطول أمطار غزيرة متزامنة مع عبور شاحنة شديدة الحمولة.',
+        clinicalText: 'التعاطي الحاد لجرعات مخدرة، صدمة انفعالية، أو نزاع طارئ.',
+        type: 'warn'
+      },
+      {
+        key: 'protective',
+        title: 'عوامل واقية (Protective)',
+        bridgeText: 'كفاءة أجهزة الإنذار ومتانة الهياكل الاحتياطية.',
+        clinicalText: 'الدعم الاجتماعي، الامتثال الدوائي، وضوابط الوازع الأخلاقي.',
+        type: 'safe'
+      }
+    ];
+    let bridgeState = {
+      predisposing: false,
+      perpetuating: false,
+      precipitating: false,
+      protective: true
+    };
+
+    // Tab 4: Pre-determined Ideological Lenses
+    const BIAS_LENSES = [
+      {
+        label: 'خصومة مع الدين',
+        verdict: 'يجعل التدين مركز التفسير الوحيد للواقعة، مغفلًا كل العوامل العصبية والسريرية والاجتماعية الأخرى.'
+      },
+      {
+        label: 'الدفاع عن التحرر الجنسي',
+        verdict: 'يجعل الصراع الجنسي والكبت علة حصرية للجريمة، مُسقطًا أبحاثًا غير متجانسة على واقعة قتل.'
+      },
+      {
+        label: 'خصومة المثلية',
+        verdict: 'يجعل الميول نفسها أصل الداء وسبب الجريمة رغم غياب السند السريري والتجريبي.'
+      },
+      {
+        label: 'مكافحة الإدمان فقط',
+        verdict: 'يردّ الواقعة كلها للمخدرات وحدها جزمًا، قبل صدور التحاليل المخبرية والسمية المستقلة.'
+      }
+    ];
+
+    // Tab 4: 5-Step Forensic Checklist
+    const FORENSIC_STEPS = [
+      {
+        title: '١. التحقيق الجنائي الشامل',
+        desc: 'استنطاق القرائن الواقعية المستقلة عن أقوال الجاني، وعدم الاكتفاء بتصريحاته المنشورة أو مقاطع الفيديو.'
+      },
+      {
+        title: '٢. الفحص السريري المباشر والمتكرر',
+        desc: 'تقييم البنية العقلية والمدارك والقدرة على التحكم وقت ارتكاب الجريمة عبر مقابلات سريرية متخصصة.'
+      },
+      {
+        title: '٣. مراجعة التاريخ المرضي والدوائي الموثق',
+        desc: 'الرجوع إلى ملفات وسجلات طبية رسمية ومحايدة بدلًا من الاعتماد على الروايات السماعية أو الرقمية.'
+      },
+      {
+        title: '٤. التحاليل السمية والمخبرية الحاسمة',
+        desc: 'إثبات وجود المواد المؤثرة عقليًّا بدقة، وتحديد نوعها وجرعتها وتأثيراتها المتفاعلة وقت الواقعة.'
+      },
+      {
+        title: '٥. الفحوص العصبية والعضوية التكميلية',
+        desc: 'إجراء الفحوص اللازمة عند وجود مؤشرات لاحتمال اختلال بنيوي في الجهاز العصبي.'
+      }
+    ];
+    let forensicChecked = [false, false, false, false, false];
+
+    // Tab 5: Feedback Loop (Science Advances)
+    const LOOP_STEPS = [
+      { num: '١', title: 'التعرض للمشاهد العنيفة', desc: 'مشاهدة متكررة وغير مباشرة لمقاطع الجرائم الفظيعة عبر المنصات الرقمية.' },
+      { num: '٢', title: 'تصاعد القلق والضيق', desc: 'استثارة فيزيولوجية وتوتر نفسي واقتحام معرفي للصور الدموية في الذهن.' },
+      { num: '٣', title: 'مزيد من الاستهلاك للاستيعاب', desc: 'يدفع القلق المشاهدين في محاولة غير واعية للاستيعاب إلى متابعة مزيد من المحتوى العنيف ذاته.' },
+      { num: '٤', title: 'أذى تراكمي وإدمان نفسي', desc: 'تكرّس التغذية الرجعية السلبية حالة من الإدمان النفسي وتفاقم المعاناة التراكمية (كما أظهرت دراسة Science Advances على ~5000 شخص خلال 3 سنوات).' }
+    ];
+
+    // Tab 5: Sociological Effects Accordions
+    const SOCIO_EFFECTS = [
+      {
+        title: '١. استدلال الإتاحة (Availability Heuristic)',
+        summary: 'تقدير انتشار الجريمة من سهولة استدعاء صورها المروعة لا من الإحصاءات.',
+        body: 'يميل الأفراد إلى تقدير معدل انتشار الجريمة بناءً على سهولة استدعاء صورها المروعة من الذاكرة بدلًا من الرجوع إلى المعطيات الإحصائية الموضوعية؛ مما يوهم بحدوث انفجار في معدلات الجريمة لمجرد تواتر مشاهدتها عبر الشاشات، تمامًا كما لا تزال الذاكرة التونسية تستحضر قضية «سفاح نابل» كلما رأت جريمة بشعة لشدة حضور تلك الصورة التاريخية.'
+      },
+      {
+        title: '٢. متلازمة العالم الشرير (Mean World Syndrome)',
+        summary: 'إدراك العالم بوصفه مكانًا مظلمًا وعدائيًّا يستحيل العيش فيه.',
+        body: 'وفق نظرية الغرس الثقافي (Cultivation Theory)، يميل من يفرطون في استهلاك المحتويات العنيفة إلى إدراك العالم بوصفه مكانًا مظلمًا ومتوحشًا وعدائيًّا يستحيل العيش فيه؛ وهو النمط الإدراكي عينه الذي عبّر عنه الجاني في تسجيلاته حين برّر فعلته بخشيته على ابنه من هذا «العالم السيئ».'
+      },
+      {
+        title: '٣. العدوى السلوكية والتقليد الإجرامي (Copycat Crimes)',
+        summary: 'الشهرة والتغطية الواسعة كمكافأة اجتماعية غير مقصودة.',
+        body: 'يحذر علم الإجرام من أن تحويل الجاني إلى محور للتغطية وإعادة تداول مقاطعه وخطاباته يمنحه شهرة وحضورًا واسعًا، مما يمثل «مكافأة اجتماعية غير مقصودة» تحفّز أصحاب الاستعدادات الخطرة على محاكاته واستنساخ جريمته.'
+      }
+    ];
+
+    // Tab 6: 8 Scenario-Based MCQs
+    const QUIZ_QUESTIONS = [
+      {
+        q: '١. في مثال «حريق المنزل»، ثَبُت أن صاحب المنزل مدخّن وأن تمديداته الكهربائية قديمة. ما الخلاصة المنهجية الصحيحة؟',
+        options: [
+          'التدخين هو السبب المباشر للحريق حتمًا لثبوت وجوده.',
+          'ثبوت وجود العامل لا يرادف إثبات أثره السببي المباشر في النتيجة العينية.',
+          'يجب استبعاد كل من التدخين والكهرباء معًا لوجود أكثر من عامل.'
+        ],
+        answer: 1,
+        explain: 'إثبات وجود عامل ما (كالتدخين أو اضطراب نفسي أو تعاطي مخدرات) لا يساوي إثبات أنه المحرك المباشر للواقعة دون دليل مستقل.'
+      },
+      {
+        q: '٢. يرفض معلق إدراج المخدرات ضمن فرضيات جريمة بحجة أن «ملايين يتعاطون المخدرات ولا يقتلون». ما الخلل المنطقي في هذه الحجة؟',
+        options: [
+          'الخلط بين «عامل الخطر / العامل المساهم» وبين «السبب الكافي» الذي يتحتم معه الأثر عند الجميع.',
+          'الاعتماد على مراجعات طبية محكّمة مثل دراسة سينا فاضل (2009).',
+          'التمييز بين الجرعة وتاريخ التعاطي والتفاعلات الدوائية.'
+        ],
+        answer: 0,
+        explain: 'العامل المساهم وعامل الخطر يرفعان الاحتمال ويتفاعلان مع عوامل أخرى دون اشتراط تحقق النتيجة عند كل متعاطٍ، تمامًا كالتدخين وسرطان الرئة.'
+      },
+      {
+        q: '٣. مريض يعاني من وهم التحكم الخارجي في أفكاره وينسبه إلى «الجن»، وآخر يعاني من الوهم نفسه وينسبه إلى «رقاقة إلكترونية». ما التوصيف السريري الدقيق؟',
+        options: [
+          'المرض الأول سببه الدين، والمرض الثاني سببه التكنولوجيا.',
+          'بنية التفكير والخلل الوظيفي واحد في الحالتين، وإنما تغيّر المحتوى الثقافي للضلالة.',
+          'محتوى المعتقد وحده كافٍ للتشخيص السريري دون النظر للبنية أو الاستبصار.'
+        ],
+        answer: 1,
+        explain: 'في علم النفس المرضي، المادة الثقافية التي يتشكل منها العَرَض ليست هي العلة التي أحدثته؛ بل الخلل البنيوي واحد.'
+      },
+      {
+        q: '٤. الجزم بأن «كل جريمة بشعة لا تصدر إلا عن مريض عقلي» يقع في مغالطة إحصائية تُعرف بـ:',
+        options: [
+          'مغالطة تأجيل الإشباع (Delayed Gratification).',
+          'مغالطة قلب الاحتمال الشرطي: الخلط بين P(العنف | الاضطراب) وP(الاضطراب | العنف).',
+          'مغالطة الكف والامتناع الإرادي.'
+        ],
+        answer: 1,
+        explain: 'احتمال صدور العنف عن مريض نفسي لا يساوي احتمال أن يكون كل مرتكب للعنف مريضًا نفسيًّا، وخلطهما يكرّس وصم ملايين المرضى.'
+      },
+      {
+        q: '٥. أظهرت إحصائية أن كثافة حضور سيارات الإطفاء تقترن بحجم دمار أكبر، فاستنتج قارئ أن سيارات الإطفاء تسبب الدمار. ما الذي أغفله هذا القارئ؟',
+        options: [
+          'الفرق بين الاقتران الإحصائي بالملاحظة P(Y|X) والتدخل السببي P(Y|do(X))، ووجود علة ثالثة مشتركة (شدة الحريق).',
+          'نظرية الغرس الثقافي ومتلازمة العالم الشرير.',
+          'الفرق بين التشخيص والمسؤولية الجنائية.'
+        ],
+        answer: 0,
+        explain: 'الارتباط الرياضي بين ظاهرتين لا يثبت السببية؛ فقد تكون شدة الحريق هي العلة المشتركة التي استدعت السيارات وأحدثت الدمار.'
+      },
+      {
+        q: '٦. وفق النموذج التفاعلي التراكمي (4Ps) ومثال «انهيار الجسر»، ما التصنيف الصحيح لـ«تآكل الحديد وإهمال الصيانة لسنوات» وما يقابله سريريًّا؟',
+        options: [
+          'عوامل مرسبة (Precipitating) — تقابل الصدمة الطارئة.',
+          'عوامل مديمة (Perpetuating) — تقابل النزاعات الأسرية المزمنة والتهميش وغياب الدعم العلاجي.',
+          'عوامل واقية (Protective) — تقابل الامتثال الدوائي.'
+        ],
+        answer: 1,
+        explain: 'العوامل المديمة هي الظروف المستمرة التي تغذي الاختلال وتمنع التعافي أو التكيف عبر الزمن.'
+      },
+      {
+        q: '٧. أي سؤال مما يلي يُعدّ الاختبار الحاسم للنزاهة المعرفية وكشف «الاستدلال المدفوع بالدوافع»؟',
+        options: [
+          'كم عدد المصطلحات النفسية الأجنبية التي استشهد بها الكاتب؟',
+          'ما نوع الدليل والمعطيات التي لو ظهرت للباحث لحملته على التراجع عن فرضيته وترجيح فرضية منافسة؟',
+          'هل يتوافق التفسير مع مشاعر الجمهور وتفاعلاته على المنصات؟'
+        ],
+        answer: 1,
+        explain: 'غياب الاستعداد لتحديد شروط التكذيب وتباين موازين قبول الأدلة يحوّل التحليل من فرضية قابلة للاختبار إلى عقيدة محصنة من النقد.'
+      },
+      {
+        q: '٨. إعادة تداول مقاطع الجرائم وجثامين الضحايا لحصد «الإعجابات والمشاركات»، وما يرافق ذلك من توهّم انفجار الجريمة لمجرد حضور صورها في الذاكرة، يجمعان بين مفهومَي:',
+        options: [
+          'الإيذاء الثانوي (Secondary Victimization) واستدلال الإتاحة (Availability Heuristic).',
+          'المحتوى المتسق مع الأنا (Egosyntonic) والسبب الضروري.',
+          'الصياغة السريرية والوظائف التنفيذية السليمة.'
+        ],
+        answer: 0,
+        explain: 'استباحة مأساة الأسر تُحدث إيذاءً ثانويًّا، كما يؤدي تواتر المشاهد المروعة إلى تضخيم تقدير انتشار الجريمة عبر استدلال الإتاحة.'
+      }
+    ];
+
+    /* ======================== STATE & HELPERS ======================== */
+    const visitedTabs = new Set([1]);
+    let currentTab = 1;
+    let quizAnswers = {};
+
+    const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    function toArNum(n) {
+      return String(n).replace(/\d/g, d => ARABIC_DIGITS[Number(d)]);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('theme-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = next === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+      try { localStorage.setItem('crime_ep_theme', next); } catch (e) {}
+    }
+
+    function switchTab(num) {
+      currentTab = num;
+      visitedTabs.add(num);
+
+      for (let i = 1; i <= 6; i++) {
+        const panel = document.getElementById('panel-' + i);
+        const btn = document.getElementById('tab-btn-' + i);
+        if (panel) panel.classList.toggle('active', i === num);
+        if (btn) btn.classList.toggle('active', i === num);
+      }
+
+      // Update reading progress
+      const count = visitedTabs.size;
+      const pct = Math.round((count / 6) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${toArNum(count)} / ٦ أقسام`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ======================== TAB 1 WIDGETS ======================== */
+    function selectLens(id) {
+      document.getElementById('lens-btn-1').classList.toggle('active', id === 1);
+      document.getElementById('lens-btn-2').classList.toggle('active', id === 2);
+      const data = LENSES[id];
+      document.getElementById('lens-content').innerHTML = `
+        <div class="font-extrabold text-theme-teal mb-1">${data.title}</div>
+        <p class="text-theme-main">${data.body}</p>
+      `;
+    }
+
+    function renderLadder(activeIdx) {
+      const btnsEl = document.getElementById('ladder-buttons');
+      btnsEl.innerHTML = CLINICAL_LADDER.map((item, idx) => `
+        <button type="button" onclick="renderLadder(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-xl p-3 text-right cursor-pointer">
+          <div class="text-xs font-extrabold opacity-75">المرتبة ${item.num}</div>
+          <div class="font-black text-sm mt-0.5">${item.title}</div>
+          <div dir="ltr" class="text-[0.7rem] font-semibold opacity-70 text-right">${item.en}</div>
+        </button>
+      `).join('');
+
+      const cur = CLINICAL_LADDER[activeIdx];
+      document.getElementById('ladder-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-main);">
+          <h3 class="text-base font-black text-theme-teal">${cur.num}. ${cur.title} (<span dir="ltr">${cur.en}</span>)</h3>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--gold-soft); color: var(--gold-dark);">مرتبة مستقلة معرفيًّا</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+          <div class="ed-card rounded-xl p-3.5">
+            <div class="text-xs font-extrabold text-theme-teal mb-1">التعريف الإجرائي</div>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">${cur.def}</p>
+          </div>
+          <div class="ed-card rounded-xl p-3.5">
+            <div class="text-xs font-extrabold text-theme-gold mb-1">الحدود الاستدلالية ومزالق الخلط</div>
+            <p class="text-xs sm:text-sm text-theme-main leading-relaxed">${cur.limits}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFireFactor(id) {
+      fireState[id] = !fireState[id];
+      renderFireLab();
+    }
+
+    function renderFireLab() {
+      const container = document.getElementById('fire-toggles');
+      container.innerHTML = FIRE_FACTORS.map(f => {
+        const on = fireState[f.id];
+        return `
+          <button type="button" onclick="toggleFireFactor('${f.id}')" aria-pressed="${on}" class="choice-chip ${on ? 'active' : ''} rounded-xl p-3 text-right flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-xs sm:text-sm font-bold">${f.icon} ${f.label}</span>
+            <span class="text-xs font-black px-2 py-0.5 rounded-md ${on ? 'bg-[#0E3A47] text-white' : 'opacity-50'}">${on ? 'موجود' : 'غير محدد'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeList = FIRE_FACTORS.filter(f => fireState[f.id]).map(f => f.label);
+      const res = document.getElementById('fire-result');
+      if (activeList.length === 0) {
+        res.style.backgroundColor = 'var(--bg-soft)';
+        res.style.borderColor = 'var(--border-main)';
+        res.innerHTML = `<p class="text-xs sm:text-sm text-theme-muted font-semibold">فعّل قرينة أو أكثر من الأعلى لاختبار مدى كفايتها في تعيين سبب الحريق.</p>`;
+      } else {
+        res.style.backgroundColor = 'var(--warn-bg)';
+        res.style.borderColor = 'var(--warn-border)';
+        res.innerHTML = `
+          <div class="text-xs font-extrabold mb-1" style="color: var(--warn-text);">القرائن المرصودة حاليًّا (${toArNum(activeList.length)}): ${activeList.join(' + ')}</div>
+          <p class="text-xs sm:text-sm leading-[1.85] text-theme-main">
+            <strong>القاعدة الاستدلالية:</strong> هل يسوغ الجزم بمجرد وجود هذه المعطيات بأن أحدها هو سبب الحريق؟ <strong>لا؛</strong> فقد يثبت أن صاحب المنزل يدخن بالفعل، لكن السبب المباشر نشأ عن ماس كهربائي مفاجئ، أو العكس. وبالمثل: <strong>إثبات وجود تعاطي مخدرات أو صراع نفسي أو اضطراب سابق لا يرادف إثبات أثره السببي المباشر في الجريمة العينية.</strong>
+          </p>
+        `;
+      }
+    }
+
+    /* ======================== TAB 2 WIDGETS ======================== */
+    function renderCauseTypes(activeIdx) {
+      document.getElementById('cause-buttons').innerHTML = CAUSE_TYPES.map((c, idx) => `
+        <button type="button" onclick="renderCauseTypes(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-xl p-3 text-right cursor-pointer">
+          <div class="font-black text-sm">${toArNum(idx + 1)}. ${c.title}</div>
+          <div dir="ltr" class="text-[0.72rem] opacity-75 text-right font-semibold">${c.en}</div>
+        </button>
+      `).join('');
+
+      const c = CAUSE_TYPES[activeIdx];
+      document.getElementById('cause-detail').innerHTML = `
+        <strong class="text-theme-teal">${c.title} (<span dir="ltr">${c.en}</span>):</strong>
+        <span>${c.desc}</span>
+      `;
+    }
+
+    function renderCounterexamples(activeIdx) {
+      document.getElementById('counterexample-btns').innerHTML = COUNTEREXAMPLES.map((ex, idx) => `
+        <button type="button" onclick="renderCounterexamples(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+          ${ex.title}
+        </button>
+      `).join('');
+      document.getElementById('counterexample-box').innerHTML = `
+        <strong class="text-theme-gold">المثال المضاد (${COUNTEREXAMPLES[activeIdx].title}): </strong>
+        <span>${COUNTEREXAMPLES[activeIdx].text}</span>
+      `;
+    }
+
+    function toggleConflictSide(cardIdx, side) {
+      conflictToggle[cardIdx] = side;
+      renderConflictCards();
+    }
+
+    function renderConflictCards() {
+      document.getElementById('conflict-cards').innerHTML = CONFLICT_PAIRS.map((pair, idx) => {
+        const s = conflictToggle[idx];
+        return `
+          <div class="ed-soft rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="grid grid-cols-2 gap-1.5 bg-white/70 dark:bg-black/20 p-1 rounded-xl border" style="border-color: var(--border-main);">
+              <button type="button" onclick="toggleConflictSide(${idx}, 0)" class="px-2 py-1.5 rounded-lg text-[0.72rem] font-extrabold transition cursor-pointer ${s === 0 ? 'bg-[#0E3A47] text-white' : 'text-theme-muted'}">
+                المفهوم ١
+              </button>
+              <button type="button" onclick="toggleConflictSide(${idx}, 1)" class="px-2 py-1.5 rounded-lg text-[0.72rem] font-extrabold transition cursor-pointer ${s === 1 ? 'bg-[#C8A24A] text-[#0E3A47]' : 'text-theme-muted'}">
+                المفهوم ٢
+              </button>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-theme-teal mb-1.5">${s === 0 ? pair.aTitle : pair.bTitle}</h3>
+              <p class="text-xs sm:text-sm text-theme-main leading-[1.8]">${s === 0 ? pair.aDesc : pair.bDesc}</p>
+            </div>
+            <div class="text-[0.72rem] font-bold text-theme-muted pt-2 border-t" style="border-color: var(--border-main);">
+              اضغط للتبديل بين طرفي المقارنة
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPatients(activeIdx) {
+      document.getElementById('patient-buttons').innerHTML = PATIENTS.map((p, idx) => `
+        <button type="button" onclick="renderPatients(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-xl p-3 text-right font-bold text-xs sm:text-sm cursor-pointer">
+          ${p.label}
+        </button>
+      `).join('');
+
+      const p = PATIENTS[activeIdx];
+      document.getElementById('patient-content-panel').innerHTML = `
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#C8A24A] text-[#0E3A47]">
+            <span>🔄 متغير ثقافيًّا</span>
+          </div>
+          <h3 class="text-base font-black text-theme-gold">محتوى التفكير ومادته الدلالية (Content of Thought)</h3>
+          <div class="text-xs font-bold text-theme-muted">${p.env}</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">${p.delusion}</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t text-xs font-bold text-theme-gold" style="border-color: var(--border-parchment);">
+          النتيجة: ${p.verdict}
+        </div>
+      `;
+    }
+
+    /* ======================== TAB 3 WIDGETS ======================== */
+    function selectBayes(side) {
+      const leftBtn = document.getElementById('bayes-left');
+      const rightBtn = document.getElementById('bayes-right');
+      const box = document.getElementById('bayes-explain');
+
+      if (side === 'left') {
+        leftBtn.style.borderColor = 'var(--teal-mid)';
+        leftBtn.style.backgroundColor = 'var(--teal-soft)';
+        leftBtn.style.color = 'var(--teal-mid)';
+        rightBtn.style.borderColor = 'var(--border-main)';
+        rightBtn.style.backgroundColor = 'var(--bg-card)';
+        rightBtn.style.color = 'var(--text-main)';
+
+        box.innerHTML = `
+          <div class="font-extrabold text-theme-teal mb-1" dir="ltr" style="text-align:right;">P(العنف | الاضطراب) — احتمال صدور العنف من مصاب باضطراب نفسي</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            يعني: إذا كان الشخص مصابًا باضطراب نفسي، فما احتمال صدور سلوك عنيف منه؟ والواقع السريري والإحصائي أن جمهور المصابين باضطرابات نفسية لا يرتكبون جرائم؛ ولا يصح تحويل المرض النفسي إلى قرينة شبهة وخطورة إجرامية.
+          </p>
+        `;
+      } else {
+        rightBtn.style.borderColor = 'var(--teal-mid)';
+        rightBtn.style.backgroundColor = 'var(--teal-soft)';
+        rightBtn.style.color = 'var(--teal-mid)';
+        leftBtn.style.borderColor = 'var(--border-main)';
+        leftBtn.style.backgroundColor = 'var(--bg-card)';
+        leftBtn.style.color = 'var(--text-main)';
+
+        box.innerHTML = `
+          <div class="font-extrabold text-theme-gold mb-1" dir="ltr" style="text-align:right;">P(الاضطراب | العنف) — احتمال أن يكون مرتكب العنف مصابًا باضطراب</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            يعني: إذا وقعت جريمة عنيفة، فما احتمال أن يكون فاعلها مصابًا باضطراب نفسي؟ الخلط بين هذا الاحتمال وسابقه مغالطة رياضية ومنطقية فادحة تفضي إلى وصم ملايين المرضى النفسيين وحرمانهم من الرعاية والمساندة.
+          </p>
+        `;
+      }
+    }
+
+    function toggleCorr(idx) {
+      revealedCorr[idx] = !revealedCorr[idx];
+      renderCorrelationCards();
+    }
+
+    function renderCorrelationCards() {
+      document.getElementById('correlation-cards').innerHTML = CORRELATION_ITEMS.map((item, idx) => {
+        const open = revealedCorr[idx];
+        return `
+          <div class="ed-soft rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="text-2xl">${item.icon}</div>
+              <p class="text-xs sm:text-sm font-bold text-theme-main leading-relaxed">${item.obs}</p>
+            </div>
+            ${open ? `
+              <div class="space-y-1.5 pt-2 border-t text-xs leading-relaxed" style="border-color: var(--border-main);">
+                <div class="font-bold" style="color: var(--danger-text);">✖ ${item.trap}</div>
+                <div class="font-bold" style="color: var(--success-text);">✔ ${item.truth}</div>
+              </div>
+            ` : ''}
+            <button type="button" onclick="toggleCorr(${idx})" class="choice-chip text-xs font-extrabold py-2 px-3 rounded-xl cursor-pointer">
+              ${open ? 'إخفاء التحليل ▲' : 'اكشف العلة الحقيقية ▼'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleBridge(key) {
+      bridgeState[key] = !bridgeState[key];
+      renderBridge();
+    }
+
+    function resetBridge() {
+      bridgeState = { predisposing: false, perpetuating: false, precipitating: false, protective: true };
+      renderBridge();
+    }
+
+    function renderBridge() {
+      // Render switches
+      document.getElementById('bridge-switches').innerHTML = BRIDGE_FACTORS.map(f => {
+        const on = bridgeState[f.key];
+        const cls = f.type === 'safe' ? 'safe-on' : 'warn-on';
+        return `
+          <button type="button" onclick="toggleBridge('${f.key}')" aria-pressed="${on}" class="switch-btn ${cls} ed-soft rounded-2xl p-3.5 text-right flex items-center justify-between gap-3 cursor-pointer transition hover:border-[#C8A24A]">
+            <div class="space-y-0.5">
+              <div class="font-extrabold text-xs sm:text-sm text-theme-main">${f.title}</div>
+              <div class="text-[0.74rem] text-theme-muted"><strong>الجسر:</strong> ${f.bridgeText}</div>
+              <div class="text-[0.74rem] text-theme-teal"><strong>سريريًّا:</strong> ${f.clinicalText}</div>
+            </div>
+            <div class="switch-track"></div>
+          </button>
+        `;
+      }).join('');
+
+      // Update SVG visuals
+      const { predisposing, perpetuating, precipitating, protective } = bridgeState;
+      document.getElementById('svg-cracks').setAttribute('opacity', predisposing ? '1' : '0');
+      document.getElementById('svg-rust').setAttribute('opacity', perpetuating ? '1' : '0');
+      document.getElementById('svg-rain').setAttribute('opacity', precipitating ? '1' : '0');
+      document.getElementById('svg-truck').setAttribute('opacity', precipitating ? '1' : '0');
+      document.getElementById('svg-protective').setAttribute('opacity', protective ? '1' : '0');
+
+      const riskCount = (predisposing ? 1 : 0) + (perpetuating ? 1 : 0) + (precipitating ? 1 : 0);
+      const collapsed = predisposing && perpetuating && precipitating && !protective;
+
+      const deck = document.getElementById('svg-deck');
+      deck.classList.toggle('bridge-collapsed', collapsed);
+
+      const badgeText = document.getElementById('svg-status-text');
+      const diagBox = document.getElementById('bridge-diagnosis');
+
+      if (collapsed) {
+        badgeText.textContent = '⚠️ انهيار الجسر بتراكم العوامل';
+        diagBox.style.backgroundColor = 'var(--danger-bg)';
+        diagBox.style.borderColor = 'var(--danger-border)';
+        diagBox.innerHTML = `
+          <div class="font-black text-sm" style="color: var(--danger-text);">النتيجة: انهيار تفاعلي تراكمي (غياب العوامل الواقية مع اجتماع المهيئة والمديمة والمرسبة)</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            وقع الانهيار كثمرة لتفاعل العوامل جميعًا وتراكبها عبر الزمن؛ وكذلك السلوك الجنائي المركب لا ينشأ عن دافع منعزل، بل عن تضافر الاستعداد المسبق مع الظروف المديمة والمثيرات الحادة وغياب الموانع والضوابط.
+          </p>
+        `;
+      } else if (precipitating && !predisposing && !perpetuating) {
+        badgeText.textContent = 'جسر سليم يصمد أمام الشاحنة';
+        diagBox.style.backgroundColor = 'var(--success-bg)';
+        diagBox.style.borderColor = 'var(--success-border)';
+        diagBox.innerHTML = `
+          <div class="font-black text-sm" style="color: var(--success-text);">النتيجة: الشاحنة وحدها لا تُسقط جسرًا سليمًا محكم الصيانة</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            وجود عامل مرسب حاد وحده لا يكفي لإسقاط بنية سليمة؛ وهذا يُبطل ادعاءات البحث عن «علة وحيدة حاسمة» دون النظر للأرضية المهيئة والظروف المديمة والضوابط الواقية.
+          </p>
+        `;
+      } else if (riskCount >= 2 && protective) {
+        badgeText.textContent = 'ضغط مرتفع — لكن العوامل الواقية تمنع الانهيار';
+        diagBox.style.backgroundColor = 'var(--warn-bg)';
+        diagBox.style.borderColor = 'var(--warn-border)';
+        diagBox.innerHTML = `
+          <div class="font-black text-sm" style="color: var(--warn-text);">النتيجة: هشاشة وضغط متراكم تحت حماية الضوابط الواقية</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            اجتمعت عدة عوامل خطر، إلا أن <strong>العوامل الواقية</strong> (أجهزة الإنذار والهياكل الاحتياطية / الدعم الاجتماعي والامتثال الدوائي والوازع الأخلاقي) تحول دون خروج الموقف عن نطاق السيطرة. جرّب تعطيل «العوامل الواقية» وتفعيل العوامل الثلاثة الأخرى لترى لحظة الانهيار.
+          </p>
+        `;
+      } else if (riskCount >= 1 && !protective) {
+        badgeText.textContent = 'خطر متصاعد مع غياب الضوابط الواقية';
+        diagBox.style.backgroundColor = 'var(--warn-bg)';
+        diagBox.style.borderColor = 'var(--warn-border)';
+        diagBox.innerHTML = `
+          <div class="font-black text-sm" style="color: var(--warn-text);">النتيجة: قابلية متزايدة للخطر (${toArNum(riskCount)} من ٣ عوامل خطر دون حماية)</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            غياب الضوابط الواقية يرفع احتمالية التدهور عند تراكب بقية الأبعاد (المهيئة والمديمة والمرسبة).
+          </p>
+        `;
+      } else {
+        badgeText.textContent = 'الجسر مستقر وسليم';
+        diagBox.style.backgroundColor = 'var(--teal-soft)';
+        diagBox.style.borderColor = 'var(--border-main)';
+        diagBox.innerHTML = `
+          <div class="font-black text-sm text-theme-teal">النتيجة: حالة استقرار — فعّل العوامل أعلاه لمراقبة التفاعل الرباعي</div>
+          <p class="text-xs sm:text-sm text-theme-main leading-[1.85]">
+            تعتمد الصياغات السريرية الحديثة هذا النموذج الرباعي (4Ps) لتفادي الاختزال في سبب واحد وإبراز التداخل بين المستويات البيولوجية والعصبية والمعرفية والانفعالية والاجتماعية.
+          </p>
+        `;
+      }
+    }
+
+    /* ======================== TAB 4 WIDGETS ======================== */
+    function renderBiasLenses(activeIdx) {
+      document.getElementById('bias-lens-btns').innerHTML = BIAS_LENSES.map((b, idx) => `
+        <button type="button" onclick="renderBiasLenses(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-xl px-3 py-2 text-xs font-bold cursor-pointer">
+          ${b.label}
+        </button>
+      `).join('');
+
+      document.getElementById('bias-lens-output').innerHTML = `
+        <strong class="text-theme-gold">النتيجة المتوقعة سلفًا (${BIAS_LENSES[activeIdx].label}): </strong>
+        <span>${BIAS_LENSES[activeIdx].verdict}</span>
+      `;
+    }
+
+    function toggleFalsifyNote() {
+      const el = document.getElementById('falsify-note');
+      el.classList.toggle('hidden');
+    }
+
+    function toggleForensicStep(idx) {
+      forensicChecked[idx] = !forensicChecked[idx];
+      renderForensicChecklist();
+    }
+
+    function renderForensicChecklist() {
+      const list = document.getElementById('forensic-checklist');
+      list.innerHTML = FORENSIC_STEPS.map((s, idx) => {
+        const done = forensicChecked[idx];
+        return `
+          <button type="button" onclick="toggleForensicStep(${idx})" aria-pressed="${done}" class="w-full text-right rounded-2xl p-3.5 border transition cursor-pointer flex items-start gap-3" style="background-color: ${done ? 'var(--success-bg)' : 'var(--bg-soft)'}; border-color: ${done ? 'var(--success-border)' : 'var(--border-main)'};">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${done ? 'bg-[#0D5C3E] text-white' : 'bg-white dark:bg-black/25 border text-theme-muted'}" style="border-color: var(--border-main);">
+              ${done ? '✓' : toArNum(idx + 1)}
+            </span>
+            <div>
+              <div class="font-extrabold text-xs sm:text-sm text-theme-main">${s.title}</div>
+              <p class="text-xs text-theme-muted leading-relaxed mt-0.5">${s.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const completed = forensicChecked.filter(Boolean).length;
+      const pill = document.getElementById('forensic-count');
+      const status = document.getElementById('forensic-status');
+      pill.textContent = `${toArNum(completed)} / ٥ مكتملة`;
+
+      if (completed === 5) {
+        pill.style.backgroundColor = 'var(--success-bg)';
+        pill.style.color = 'var(--success-text)';
+        status.style.backgroundColor = 'var(--success-bg)';
+        status.style.borderColor = 'var(--success-border)';
+        status.style.color = 'var(--success-text)';
+        status.textContent = '✔ باستكمال هذه الإجراءات المؤسسية والميدانية الخمسة يمكن الانتقال إلى تقييم جنائي سريري منضبط؛ أما قبلها فالتوقف عن الحكم أمانة علمية.';
+      } else {
+        pill.style.backgroundColor = 'var(--warn-bg)';
+        pill.style.color = 'var(--warn-text)';
+        status.style.backgroundColor = 'var(--warn-bg)';
+        status.style.borderColor = 'var(--warn-border)';
+        status.style.color = 'var(--warn-text)';
+        status.textContent = `⚠ تبقّى ${toArNum(5 - completed)} إجراءات أساسية: لا يجوز للخبير إصدار تشخيص سريري أو حكم سببي من وراء الشاشات قبل استكمالها.`;
+      }
+    }
+
+    /* ======================== TAB 5 WIDGETS ======================== */
+    function renderLoop(activeIdx) {
+      document.getElementById('loop-steps').innerHTML = LOOP_STEPS.map((st, idx) => `
+        <button type="button" onclick="renderLoop(${idx})" class="choice-chip ${idx === activeIdx ? 'active' : ''} rounded-xl p-3 text-right cursor-pointer">
+          <div class="text-xs font-extrabold opacity-75">المرحلة ${st.num}</div>
+          <div class="font-extrabold text-xs sm:text-sm mt-0.5">${st.title}</div>
+        </button>
+      `).join('');
+
+      const cur = LOOP_STEPS[activeIdx];
+      document.getElementById('loop-detail').innerHTML = `
+        <strong class="text-theme-teal">${cur.num}. ${cur.title}: </strong>
+        <span>${cur.desc}</span>
+      `;
+    }
+
+    function renderSocioAccordions() {
+      document.getElementById('socio-accordions').innerHTML = SOCIO_EFFECTS.map((item, idx) => `
+        <div class="acc-item ${idx === 0 ? 'open' : ''} ed-soft rounded-2xl overflow-hidden">
+          <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full text-right p-4 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-sm text-theme-teal">${item.title}</div>
+              <div class="text-xs text-theme-muted mt-0.5">${item.summary}</div>
+            </div>
+            <span class="acc-chevron text-theme-gold text-xs font-black transition-transform duration-200 shrink-0">▼</span>
+          </button>
+          <div class="acc-body px-4 pb-4 pt-1 text-xs sm:text-sm text-theme-main leading-[1.85] border-t" style="border-color: var(--border-main);">
+            ${item.body}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ======================== TAB 6 QUIZ ENGINE ======================== */
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      let answeredCount = 0;
+
+      document.getElementById('quiz-list').innerHTML = QUIZ_QUESTIONS.map((item, qi) => {
+        const chosen = quizAnswers[qi];
+        const isAnswered = chosen !== undefined;
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === item.answer) score++;
+        }
+
+        const optionsHTML = item.options.map((opt, oi) => {
+          let cls = 'quiz-opt';
+          if (isAnswered) {
+            if (oi === item.answer) cls += ' is-correct';
+            else if (oi === chosen) cls += ' is-wrong';
+          }
+          return `
+            <button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})" class="${cls} w-full text-right rounded-xl px-4 py-3 text-xs sm:text-sm font-bold cursor-pointer disabled:cursor-default">
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="ed-soft rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 class="font-extrabold text-sm sm:text-[0.95rem] text-theme-main leading-relaxed">${item.q}</h3>
+            <div class="space-y-2">${optionsHTML}</div>
+            ${isAnswered ? `
+              <div class="rounded-xl p-3 text-xs sm:text-sm leading-relaxed border" style="background-color: ${chosen === item.answer ? 'var(--success-bg)' : 'var(--danger-bg)'}; border-color: ${chosen === item.answer ? 'var(--success-border)' : 'var(--danger-border)'}; color: ${chosen === item.answer ? 'var(--success-text)' : 'var(--danger-text)'};">
+                <strong>${chosen === item.answer ? '✔ إجابة صحيحة:' : '✖ إجابة غير دقيقة:'}</strong>
+                <span class="text-theme-main"> ${item.explain}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-score-pill').textContent = `النتيجة: ${toArNum(score)} / ٨`;
+      document.getElementById('quiz-progress-bar').style.width = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100) + '%';
+
+      const sumEl = document.getElementById('quiz-summary');
+      if (answeredCount === QUIZ_QUESTIONS.length) {
+        sumEl.classList.remove('hidden');
+        if (score >= 7) {
+          sumEl.style.backgroundColor = 'var(--success-bg)';
+          sumEl.style.borderColor = 'var(--success-border)';
+          sumEl.innerHTML = `
+            <div class="font-black text-base" style="color: var(--success-text);">🌟 استيعاب ممتاز (${toArNum(score)} من ٨)</div>
+            <p class="text-xs sm:text-sm text-theme-main">أحسنتَ التمييز بين الوصف السريري والبرهان السببي، والمزالق الإحصائية، وضوابط التناول الأخلاقي.</p>
+          `;
+        } else if (score >= 5) {
+          sumEl.style.backgroundColor = 'var(--warn-bg)';
+          sumEl.style.borderColor = 'var(--warn-border)';
+          sumEl.innerHTML = `
+            <div class="font-black text-base" style="color: var(--warn-text);">👍 استيعاب جيد (${toArNum(score)} من ٨)</div>
+            <p class="text-xs sm:text-sm text-theme-main">يمكنك مراجعة التوضيحات في الأسئلة غير المصيبة أو إعادة المحاولة لتثبيت الفروق المنهجية.</p>
+          `;
+        } else {
+          sumEl.style.backgroundColor = 'var(--teal-soft)';
+          sumEl.style.borderColor = 'var(--teal-mid)';
+          sumEl.innerHTML = `
+            <div class="font-black text-base text-theme-teal">📘 نتيجة أولية (${toArNum(score)} من ٨)</div>
+            <p class="text-xs sm:text-sm text-theme-main">تصفح المختبرات التفاعلية في الأقسام الخمسة ثم أعد الاختبار لترسيخ قواعد الاستدلال العلمي.</p>
+          `;
+        }
+      } else {
+        sumEl.classList.add('hidden');
+      }
+    }
+
+    /* ======================== INITIALIZATION ======================== */
+    function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('crime_ep_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.getElementById('theme-icon').textContent = '☀️';
+          document.getElementById('theme-label').textContent = 'الوضع النهاري';
+        }
+      } catch (e) {}
+
+      selectLens(1);
+      renderLadder(0);
+      renderFireLab();
+      renderCauseTypes(0);
+      renderCounterexamples(0);
+      renderConflictCards();
+      renderPatients(0);
+      selectBayes('left');
+      renderCorrelationCards();
+      renderBridge();
+      renderBiasLenses(0);
+      renderForensicChecklist();
+      renderLoop(0);
+      renderSocioAccordions();
+      renderQuiz();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
